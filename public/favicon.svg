@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Blue Door">
+  <rect width="64" height="64" rx="14" fill="#123E8F"/>
+  <path fill="#FFFFFF" d="M18 12h22c1.1 0 2 .9 2 2v36c0 1.1-.9 2-2 2H18c-1.1 0-2-.9-2-2V14c0-1.1.9-2 2-2zm4 4v32h18V16H22zm14 16a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/>
+</svg>
