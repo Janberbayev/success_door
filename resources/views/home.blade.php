@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @php
-        $seoTitle = 'Переезд в Актау — Blue Door Moving Company | Квартирный и офисный переезд';
-        $seoDescription = 'Профессиональные переезды в Актау: квартирные, офисные, на дачу и межгород. Упаковка, грузчики, транспорт. Бесплатный расчёт стоимости — Blue Door Moving Company.';
-        $seoKeywords = 'переезд Актау, квартирный переезд Актау, офисный переезд Актау, грузчики Актау, грузоперевозки Актау, переезд под ключ Актау, Blue Door';
+        $seoTitle = 'Переезд в Актау — AsphaltX | Logistics & Moving';
+        $seoDescription = 'Профессиональные переезды в Актау: квартирные, офисные, на дачу и межгород. Упаковка, грузчики, транспорт. Бесплатный расчёт стоимости — AsphaltX.';
+        $seoKeywords = 'переезд Актау, AsphaltX, logistics Aktau, квартирный переезд Актау, грузоперевозки Актау, грузчики Актау';
         $seoUrl = url('/');
         $seoImage = asset('images/hero-truck.png');
         $seoPhone = '+77021105742';
-        $seoEmail = 'info@bluedoor.kz';
+        $seoEmail = 'info@asphaltx.kz';
     @endphp
     <title>{{ $seoTitle }}</title>
     <meta name="description" content="{{ $seoDescription }}">
     <meta name="keywords" content="{{ $seoKeywords }}">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="author" content="Blue Door Moving Company">
+    <meta name="author" content="AsphaltX">
     <meta name="geo.region" content="KZ-MAN">
     <meta name="geo.placename" content="Актау">
     <meta name="language" content="Russian">
@@ -24,21 +24,21 @@
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ru_RU">
-    <meta property="og:site_name" content="Blue Door Moving Company">
+    <meta property="og:site_name" content="AsphaltX">
     <meta property="og:title" content="{{ $seoTitle }}">
     <meta property="og:description" content="{{ $seoDescription }}">
     <meta property="og:url" content="{{ $seoUrl }}">
     <meta property="og:image" content="{{ $seoImage }}">
-    <meta property="og:image:alt" content="Переезд в Актау — Blue Door Moving Company">
+    <meta property="og:image:alt" content="Переезд в Актау — AsphaltX">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $seoTitle }}">
     <meta name="twitter:description" content="{{ $seoDescription }}">
     <meta name="twitter:image" content="{{ $seoImage }}">
 
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
-    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+    <link rel="icon" href="{{ asset('favicon-asphaltx.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('favicon-asphaltx.svg') }}" sizes="any">
+    <link rel="apple-touch-icon" href="{{ asset('favicon-asphaltx.svg') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -47,10 +47,10 @@
     {!! json_encode([
         '@context' => 'https://schema.org',
         '@type' => 'MovingCompany',
-        'name' => 'Blue Door Moving Company',
-        'alternateName' => 'Blue Door',
+        'name' => 'AsphaltX',
+        'alternateName' => 'AX',
         'url' => $seoUrl,
-        'logo' => asset('favicon.svg'),
+        'logo' => asset('favicon-asphaltx.svg'),
         'image' => $seoImage,
         'description' => $seoDescription,
         'telephone' => $seoPhone,
@@ -100,7 +100,7 @@
                 'name' => 'Сколько стоит переезд в Актау?',
                 'acceptedAnswer' => [
                     '@type' => 'Answer',
-                    'text' => 'Стоимость зависит от объёма вещей, расстояния и дополнительных услуг. Точную цену вы узнаете после бесплатного расчёта на сайте Blue Door.',
+                    'text' => 'Стоимость зависит от объёма вещей, расстояния и дополнительных услуг. Точную цену вы узнаете после бесплатного расчёта на сайте AsphaltX.',
                 ],
             ],
             [
@@ -237,12 +237,18 @@
         }
         .brand-mark{
             width:44px;height:44px;
-            background:var(--bd-blue);
+            background:var(--bd-navy);
             border-radius:10px;
             display:flex;align-items:center;justify-content:center;
-            color:#fff;font-size:1.3rem;
+            color:#fff;
+            font-family:'Manrope',sans-serif;
+            font-weight:800;
+            font-size:.95rem;
+            letter-spacing:-.04em;
+            line-height:1;
             flex-shrink:0;
         }
+        .ax-x{color:var(--bd-red);}
         .brand-title{
             font-family:'Manrope',sans-serif;
             font-weight:800;
@@ -697,10 +703,10 @@
     <nav class="navbar navbar-expand-lg navbar-bd">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
-                <span class="brand-mark"><i class="bi bi-door-closed-fill"></i></span>
+                <span class="brand-mark" aria-hidden="true">AX</span>
                 <span>
-            <span class="brand-title d-block">BLUE DOOR</span>
-            <span class="brand-sub">MOVING COMPANY</span>
+            <span class="brand-title d-block">Asphalt<span class="ax-x">X</span></span>
+            <span class="brand-sub">Logistics &amp; Moving</span>
           </span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
@@ -765,7 +771,7 @@
             </div>
             <div class="col-lg-6">
                 <div class="hero-graphic d-flex align-items-center justify-content-center">
-                    <img src="{{ asset('images/hero-truck.png') }}" alt="Blue Door Moving Company — переезд без стресса" width="720" height="405" loading="eager">
+                    <img src="{{ asset('images/hero-truck.png') }}" alt="AsphaltX — переезд без стресса" width="720" height="405" loading="eager">
                 </div>
             </div>
         </div>
@@ -1092,7 +1098,7 @@
                                 <div class="col-md-4">
                                     <div class="review-card">
                                         <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
-                                        <p class="quote">«Переезжали из 2-комнатной квартиры. Всё сделали быстро и аккуратно. Спасибо команде Blue Door!»</p>
+                                        <p class="quote">«Переезжали из 2-комнатной квартиры. Всё сделали быстро и аккуратно. Спасибо команде AsphaltX!»</p>
                                         <div class="d-flex align-items-center gap-2">
                                             <img src="{{ asset('images/avatar-1.png') }}" alt="Айдана К." class="review-avatar" width="42" height="42">
                                             <div>
@@ -1161,7 +1167,7 @@
                                 <div class="col-md-4">
                                     <div class="review-card">
                                         <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
-                                        <p class="quote">«Переезд очень быстро организовали. Цена прозрачная, сроки соблюли. Спасибо Blue Door!»</p>
+                                        <p class="quote">«Переезд очень быстро организовали. Цена прозрачная, сроки соблюли. Спасибо AsphaltX!»</p>
                                         <div class="d-flex align-items-center gap-2">
                                             <img src="{{ asset('images/avatar-3.png') }}" alt="Нурлан Б." class="review-avatar" width="42" height="42">
                                             <div>
@@ -1275,10 +1281,10 @@
         <div class="row g-4 mb-4">
             <div class="col-lg-4">
                 <a class="navbar-brand d-flex align-items-center gap-2 mb-3" href="#top">
-                    <span class="brand-mark"><i class="bi bi-door-closed-fill"></i></span>
+                    <span class="brand-mark" aria-hidden="true">AX</span>
                     <span>
-            <span class="brand-title d-block" style="color:#fff;">BLUE DOOR</span>
-            <span class="brand-sub">MOVING COMPANY</span>
+            <span class="brand-title d-block" style="color:#fff;">Asphalt<span class="ax-x">X</span></span>
+            <span class="brand-sub">Logistics &amp; Moving</span>
           </span>
                 </a>
                 <p style="max-width:280px;">Профессиональные переезды в Актау и по Мангистауской области.</p>
@@ -1310,10 +1316,10 @@
             </div>
         </div>
         <div class="row g-2 pt-3 border-top" style="border-color:#152A4E !important;">
-            <div class="col-md-6" style="font-size:.8rem;">© 2026 Blue Door Moving Company. Все права защищены.</div>
+            <div class="col-md-6" style="font-size:.8rem;">© 2026 AsphaltX. Все права защищены.</div>
             <div class="col-md-6 text-md-end" style="font-size:.8rem;">
                 <a href="tel:+77021105742" class="me-3"><i class="bi bi-telephone-fill me-1"></i>+7 (702) 110-57-42</a>
-                <a href="mailto:info@bluedoor.kz"><i class="bi bi-envelope-fill me-1"></i>info@bluedoor.kz</a>
+                <a href="mailto:info@asphaltx.kz"><i class="bi bi-envelope-fill me-1"></i>info@asphaltx.kz</a>
             </div>
         </div>
     </div>

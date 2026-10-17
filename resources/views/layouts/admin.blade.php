@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Админ-панель') — Blue Door</title>
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <title>@yield('title', 'Админ-панель') — AsphaltX</title>
+    <link rel="icon" href="{{ asset('favicon-asphaltx.svg') }}" type="image/svg+xml">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -48,10 +48,17 @@
         }
         .admin-sidebar .brand-mark{
             width:40px;height:40px;border-radius:10px;
-            background:var(--bd-blue);
-            display:grid;place-items:center;font-size:1.2rem;
+            background:rgba(255,255,255,.1);
+            display:grid;place-items:center;
+            font-family:'Manrope',sans-serif;
+            font-weight:800;
+            font-size:.9rem;
+            letter-spacing:-.04em;
+            color:#fff;
+            line-height:1;
         }
         .admin-sidebar .brand-title{font-weight:800;font-size:1rem;line-height:1.1;}
+        .admin-sidebar .brand-title .ax-x{color:var(--bd-red);}
         .admin-sidebar .brand-sub{font-size:.65rem;letter-spacing:.12em;opacity:.65;font-weight:600;}
         .admin-nav{padding:1rem .75rem;flex:1;overflow:auto;}
         .admin-nav .nav-label{
@@ -184,9 +191,9 @@
 
 <aside class="admin-sidebar" id="adminSidebar">
     <a href="{{ route('dashboard') }}" class="brand">
-        <span class="brand-mark"><i class="bi bi-door-closed-fill"></i></span>
+        <span class="brand-mark" aria-hidden="true">AX</span>
         <span>
-            <span class="brand-title d-block">BLUE DOOR</span>
+            <span class="brand-title d-block">Asphalt<span class="ax-x">X</span></span>
             <span class="brand-sub">ADMIN PANEL</span>
         </span>
     </a>
@@ -216,7 +223,7 @@
     </nav>
 
     <div class="sidebar-foot">
-        © {{ date('Y') }} Blue Door
+        © {{ date('Y') }} AsphaltX
     </div>
 </aside>
 
