@@ -967,7 +967,7 @@
                             <div class="addr-meta">
                                 <div class="meta-item">
                                     <span class="meta-label">Этаж:</span>
-                                    <input type="number" class="form-control meta-floor" name="from_floor" id="fromFloor" min="0" max="100" placeholder="5" value="{{ old('from_floor') }}" required>
+                                    <input type="number" class="form-control meta-floor" name="from_floor" id="fromFloor" min="0" max="100" placeholder="0" value="{{ old('from_floor') }}" required>
                                 </div>
                                 <div class="meta-item">
                                     <span class="meta-label">Лифт:</span>
@@ -985,7 +985,7 @@
                             <div class="addr-meta">
                                 <div class="meta-item">
                                     <span class="meta-label">Этаж:</span>
-                                    <input type="number" class="form-control meta-floor" name="to_floor" id="toFloor" min="0" max="100" placeholder="9" value="{{ old('to_floor') }}" required>
+                                    <input type="number" class="form-control meta-floor" name="to_floor" id="toFloor" min="0" max="100" placeholder="0" value="{{ old('to_floor') }}" required>
                                 </div>
                                 <div class="meta-item">
                                     <span class="meta-label">Лифт:</span>
