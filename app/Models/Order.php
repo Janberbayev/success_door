@@ -15,6 +15,8 @@ class Order extends Model
         'to_elevator',
         'move_type',
         'move_size',
+        'vehicle_type',
+        'movers_count',
         'estimated_price',
         'move_date',
         'move_time',
@@ -30,6 +32,7 @@ class Order extends Model
         return [
             'move_date' => 'date',
             'estimated_price' => 'integer',
+            'movers_count' => 'integer',
             'extra_services' => 'array',
         ];
     }

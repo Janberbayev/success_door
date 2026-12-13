@@ -7,7 +7,11 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('home');
-});
+})->name('home');
+
+Route::get('/o-kompanii', function () {
+    return view('about');
+})->name('about');
 
 Route::get('/sitemap.xml', function () {
     $urls = [
@@ -15,6 +19,12 @@ Route::get('/sitemap.xml', function () {
             'loc' => url('/'),
             'changefreq' => 'weekly',
             'priority' => '1.0',
+            'lastmod' => now()->toAtomString(),
+        ],
+        [
+            'loc' => url('/o-kompanii'),
+            'changefreq' => 'monthly',
+            'priority' => '0.8',
             'lastmod' => now()->toAtomString(),
         ],
     ];

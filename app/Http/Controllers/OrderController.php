@@ -48,6 +48,8 @@ class OrderController extends Controller
             'move_size' => ['required', 'string', Rule::in(OrderPricing::ALLOWED_SIZES)],
             'move_date' => ['nullable', 'date', 'after_or_equal:today'],
             'move_time' => ['nullable', 'date_format:H:i'],
+            'vehicle_type' => ['required', 'string', Rule::in(OrderPricing::ALLOWED_VEHICLES)],
+            'movers_count' => ['required', 'integer', 'min:0', 'max:10'],
             'client_name' => ['required', 'string', 'max:120'],
             'client_phone' => ['required', 'string', 'max:40', 'regex:/^\+7\s?\(?\d{3}\)?[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}$/'],
             'comment' => ['nullable', 'string', 'max:2000'],
@@ -56,6 +58,10 @@ class OrderController extends Controller
         ], [
             'from_floor.required' => 'Укажите этаж отправления.',
             'to_floor.required' => 'Укажите этаж назначения.',
+            'vehicle_type.required' => 'Выберите тип машины.',
+            'movers_count.max' => 'Максимум 10 грузчиков.',
+            'client_name.required' => 'Укажите ФИО.',
+            'client_phone.required' => 'Укажите номер телефона.',
             'client_phone.regex' => 'Укажите телефон в формате +7 (700) 123-45-67.',
             'move_date.after_or_equal' => 'Дата переезда не может быть в прошлом.',
         ]);
@@ -67,10 +73,10 @@ class OrderController extends Controller
         }
 
         $data['extra_services'] = $data['extra_services'] ?? [];
+        $data['movers_count'] = (int) ($data['movers_count'] ?? 0);
         $data['estimated_price'] = $pricing->calculate($data);
         $data['status'] = 'new';
 
-        // Normalize phone digits display
         $digits = preg_replace('/\D+/', '', $data['client_phone']);
         if (strlen($digits) === 11 && str_starts_with($digits, '7')) {
             $data['client_phone'] = sprintf(

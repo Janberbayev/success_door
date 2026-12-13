@@ -72,6 +72,10 @@
                         <td>
                             <div>{{ $order->move_type }}</div>
                             <div class="text-secondary" style="font-size:.8rem;">{{ $order->move_size }}</div>
+                            @if ($order->vehicle_type)
+                                <div class="text-secondary" style="font-size:.8rem;">{{ $order->vehicle_type }}</div>
+                            @endif
+                            <div class="text-secondary" style="font-size:.8rem;">Грузчики: {{ $order->movers_count ?? 0 }} чел</div>
                             @if ($order->estimated_price)
                                 <div class="fw-semibold" style="font-size:.82rem;color:var(--bd-red);">
                                     {{ number_format($order->estimated_price, 0, '', ' ') }} ₸

@@ -5,18 +5,21 @@ namespace App\Services;
 class OrderPricing
 {
     public const SIZE_PRICES = [
-        '1-комнатная квартира' => 180000,
-        '2-комнатная квартира' => 240000,
-        '3-комнатная квартира' => 320000,
-        'Частный дом' => 420000,
-        'Офис' => 450000,
-        'Отдельный груз' => 90000,
+        '1-комнатная квартира' => 40000,
+        '2-комнатная квартира' => 75000,
+        '3-комнатная квартира' => 110000,
+        'Частный дом' => 180000,
+        'Офис' => 150000,
+        'Отдельный груз' => 25000,
     ];
 
     public const EXTRA_PRICES = [
-        'Упаковка вещей' => 25000,
         'Коробки' => 8000,
         'Стретч-плёнка' => 5000,
+        'Упаковка вещей' => 25000,
+        'Разборка / сборка мебели' => 30000,
+        'Подъём на этаж' => 10000,
+        'Вывоз мусора' => 15000,
         'Пузырчатая плёнка' => 7000,
         'Разборка мебели' => 15000,
         'Сборка мебели' => 15000,
@@ -80,6 +83,20 @@ class OrderPricing
         'Только грузчики',
     ];
 
+    public const ALLOWED_VEHICLES = [
+        'Машина для переезда 12 м3 (1,5 тонны)',
+        'Машина для переезда 20-24 м3 (3 тонны)',
+        'Машина для переезда 30 м3 (5 тонн)',
+    ];
+
+    public const VEHICLE_PRICES = [
+        'Машина для переезда 12 м3 (1,5 тонны)' => 25000,
+        'Машина для переезда 20-24 м3 (3 тонны)' => 40000,
+        'Машина для переезда 30 м3 (5 тонн)' => 55000,
+    ];
+
+    public const MOVER_PRICE = 8000;
+
     /**
      * @param  array{move_type?:string,move_size:string,from_floor?:int|null,from_elevator?:string|null,to_floor?:int|null,to_elevator?:string|null,extra_services?:array<int,string>|null}  $data
      */
@@ -94,6 +111,9 @@ class OrderPricing
         }
 
         $total = $base;
+        $vehicle = $data['vehicle_type'] ?? '';
+        $total += self::VEHICLE_PRICES[$vehicle] ?? 0;
+        $total += max(0, (int) ($data['movers_count'] ?? 0)) * self::MOVER_PRICE;
         $total += $this->floorSurcharge($data['from_floor'] ?? null, $data['from_elevator'] ?? 'Да');
         $total += $this->floorSurcharge($data['to_floor'] ?? null, $data['to_elevator'] ?? 'Да');
 
