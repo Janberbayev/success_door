@@ -19,7 +19,7 @@
             <div class="col-6 col-lg-3">
                 <h6>Компания</h6>
                 <ul class="list-unstyled d-flex flex-column gap-2">
-                    <li><a href="{{ route('about') }}">О компании</a></li>
+                    <li><a href="{{ url('/o-kompanii') }}">О компании</a></li>
                     <li><a href="{{ url('/#reviews') }}">Отзывы клиентов</a></li>
                     <li><a href="{{ url('/#faq') }}">Вопросы и ответы (FAQ)</a></li>
                 </ul>
