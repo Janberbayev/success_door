@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 110" role="img" aria-label="AsphaltX">
+  <!-- speed -->
+  <path d="M6 34h74" stroke="#F59A23" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M0 48h80" stroke="#E88712" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M16 62h56" stroke="#1E4E8C" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- truck body -->
+  <rect x="72" y="20" width="74" height="48" rx="3" fill="#163A66"/>
+  <path d="M146 38h26l13 18v12H146V38Z" fill="#163A66"/>
+  <rect x="158" y="44" width="16" height="12" rx="1.5" fill="#E8F3FC"/>
+  <rect x="181" y="64" width="8" height="4" rx="1" fill="#163A66"/>
+  <circle cx="96" cy="76" r="10" fill="#163A66"/>
+  <circle cx="96" cy="76" r="4" fill="#fff"/>
+  <circle cx="166" cy="76" r="10" fill="#163A66"/>
+  <circle cx="166" cy="76" r="4" fill="#fff"/>
+  <!-- type -->
+  <text x="214" y="60" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="40" font-weight="800" fill="#163A66">Asphalt<tspan fill="#F59A23">X</tspan></text>
+  <text x="216" y="88" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" fill="#7A8794">Переезды и грузоперевозки</text>
+</svg>
