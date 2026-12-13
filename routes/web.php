@@ -9,9 +9,8 @@ Route::get('/', function () {
     return view('home');
 })->name('home');
 
-Route::get('/o-kompanii', function () {
-    return view('about');
-})->name('about');
+Route::view('/o-kompanii', 'about')->name('about');
+Route::view('/about', 'about');
 
 Route::get('/sitemap.xml', function () {
     $urls = [

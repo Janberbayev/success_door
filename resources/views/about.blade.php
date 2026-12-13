@@ -6,7 +6,7 @@
     @php
         $seoTitle = 'О компании AsphaltX — переезды в Актау';
         $seoDescription = 'AsphaltX — команда переездов в Актау: квартирные и офисные перевозки, грузовое такси и межгород. Работаем 24/7, по договору, с фиксированной ценой.';
-        $seoUrl = url('/o-kompanii');
+        $seoUrl = url('/o-kompanii/');
         $seoImage = asset('images/hero-movers.jpg');
         $phonePretty = '+7 (702) 110-57-42';
     @endphp
