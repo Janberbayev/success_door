@@ -152,18 +152,16 @@
             color:#4A5C6C;font-weight:500;font-size:.88rem;padding:.4rem .58rem .5rem !important;position:relative;white-space:nowrap;
         }
         .navbar-ax .nav-link::before{
-            content:'';position:absolute;left:.58rem;right:.72rem;bottom:0;height:2.5px;
+            content:'';position:absolute;left:.58rem;right:.58rem;bottom:0;height:2.5px;
             background:#FF6B00;border-radius:2px;transform:scaleX(0);transform-origin:center;
-            transition:transform .2s ease;
+            transition:transform .2s ease;pointer-events:none;
         }
-        .navbar-ax .nav-item:last-child .nav-link::before{right:.58rem;}
         .navbar-ax .nav-item:not(:last-child) .nav-link::after{
             content:'';position:absolute;right:-2px;top:50%;width:3px;height:3px;border-radius:50%;background:#C5D0DA;transform:translateY(-50%);
         }
         .navbar-ax .nav-link:hover{color:var(--navy);}
-        .navbar-ax .nav-link:hover::before,
-        .navbar-ax .nav-link.is-active::before{transform:scaleX(1);}
         .navbar-ax .nav-link.is-active{color:var(--navy);}
+        .navbar-ax .nav-link.is-active::before{transform:scaleX(1);}
         .header-phone{color:var(--navy);font-weight:700;text-decoration:none;white-space:nowrap;font-size:.92rem;}
         .btn.btn-orange{
             background:#FF9A1F !important;border:1.5px solid #FF9A1F !important;color:#fff !important;
@@ -846,50 +844,82 @@
 
         var navLinks = document.querySelectorAll('.navbar-ax .nav-link');
         var spySections = [
-            { id: 'top', hash: 'home' },
-            { id: 'prices', hash: '#prices' },
-            { id: 'how', hash: '#how' },
-            { id: 'faq', hash: '#faq' },
-            { id: 'footer', hash: '#footer' }
+            { id: 'top', nav: 'home' },
+            { id: 'prices', nav: 'prices' },
+            { id: 'how', nav: 'how' },
+            { id: 'faq', nav: 'faq' },
+            { id: 'footer', nav: 'footer' }
         ];
-        function navHref(link){
-            return (link.getAttribute('href') || '');
+        var spyLocked = false;
+        var headerEl = document.getElementById('siteHeader');
+        function closeMobileNav(){
+            var collapse = document.getElementById('mainNav');
+            if (collapse && collapse.classList.contains('show') && window.bootstrap) {
+                bootstrap.Collapse.getOrCreateInstance(collapse).hide();
+            }
+        }
+        function markNav(current){
+            navLinks.forEach(function(link){
+                link.classList.toggle('is-active', (link.getAttribute('data-nav') || '') === current);
+            });
         }
         function setActiveNav(){
-            var header = document.getElementById('siteHeader');
-            var y = (header ? header.offsetHeight : 80) + 20;
+            if (spyLocked) return;
+            var y = (headerEl ? headerEl.offsetHeight : 80) + 24;
             var current = 'home';
             spySections.forEach(function(s){
                 var el = document.getElementById(s.id);
-                if (el && el.getBoundingClientRect().top <= y) current = s.hash;
+                if (el && el.getBoundingClientRect().top <= y) current = s.nav;
             });
-            navLinks.forEach(function(link){
-                var href = navHref(link);
-                var active = false;
-                if (current === 'home') {
-                    active = href.indexOf('#') === -1 && href.indexOf('o-kompanii') === -1;
-                } else {
-                    active = href.indexOf(current) !== -1;
-                }
-                link.classList.toggle('is-active', active);
-            });
+            var doc = document.documentElement;
+            if ((window.innerHeight + window.pageYOffset) >= (doc.scrollHeight - 8)) current = 'footer';
+            markNav(current);
+        }
+        function scrollToNav(key){
+            var id = key === 'home' ? 'top' : key;
+            var el = document.getElementById(id);
+            if (!el) return false;
+            spyLocked = true;
+            markNav(key);
+            var offset = headerEl ? headerEl.offsetHeight : 80;
+            var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+            history.replaceState(null, '', key === 'home' ? (location.pathname + location.search) : ('#' + key));
+            var done = false;
+            var unlock = function(){
+                if (done) return;
+                done = true;
+                spyLocked = false;
+                window.removeEventListener('scrollend', unlock);
+                setActiveNav();
+            };
+            window.addEventListener('scrollend', unlock);
+            setTimeout(unlock, 1100);
+            return true;
         }
         var spyTick = false;
         window.addEventListener('scroll', function(){
-            if (spyTick) return;
+            if (spyTick || spyLocked) return;
             spyTick = true;
             requestAnimationFrame(function(){ spyTick = false; setActiveNav(); });
         }, { passive: true });
         window.addEventListener('resize', setActiveNav);
-        setActiveNav();
         navLinks.forEach(function(link){
-            link.addEventListener('click', function(){
-                var collapse = document.getElementById('mainNav');
-                if (collapse && collapse.classList.contains('show') && window.bootstrap) {
-                    bootstrap.Collapse.getOrCreateInstance(collapse).hide();
-                }
+            link.addEventListener('click', function(e){
+                var key = link.getAttribute('data-nav') || '';
+                closeMobileNav();
+                if (key === 'about' || !key) return;
+                e.preventDefault();
+                scrollToNav(key);
             });
         });
+        var startHash = (location.hash || '').replace('#', '');
+        if (startHash && ['prices','how','faq','footer'].indexOf(startHash) !== -1) {
+            markNav(startHash);
+            setTimeout(function(){ scrollToNav(startHash); }, 0);
+        } else {
+            setActiveNav();
+        }
     })();
 </script>
 </body>

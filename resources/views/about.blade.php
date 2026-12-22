@@ -50,18 +50,16 @@
             color:#4A5C6C;font-weight:500;font-size:.88rem;padding:.4rem .58rem .5rem !important;position:relative;white-space:nowrap;
         }
         .navbar-ax .nav-link::before{
-            content:'';position:absolute;left:.58rem;right:.72rem;bottom:0;height:2.5px;
+            content:'';position:absolute;left:.58rem;right:.58rem;bottom:0;height:2.5px;
             background:#FF6B00;border-radius:2px;transform:scaleX(0);transform-origin:center;
-            transition:transform .2s ease;
+            transition:transform .2s ease;pointer-events:none;
         }
-        .navbar-ax .nav-item:last-child .nav-link::before{right:.58rem;}
         .navbar-ax .nav-item:not(:last-child) .nav-link::after{
             content:'';position:absolute;right:-2px;top:50%;width:3px;height:3px;border-radius:50%;background:#C5D0DA;transform:translateY(-50%);
         }
         .navbar-ax .nav-link:hover{color:var(--navy);}
-        .navbar-ax .nav-link:hover::before,
-        .navbar-ax .nav-link.is-active::before{transform:scaleX(1);}
         .navbar-ax .nav-link.is-active{color:var(--navy);}
+        .navbar-ax .nav-link.is-active::before{transform:scaleX(1);}
         .header-phone{color:var(--navy);font-weight:700;text-decoration:none;white-space:nowrap;font-size:.92rem;}
         .btn.btn-orange{
             background:#FF9A1F !important;border:1.5px solid #FF9A1F !important;color:#fff !important;
