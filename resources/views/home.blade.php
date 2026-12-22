@@ -29,6 +29,16 @@
             'Вывоз мусора' => 'Вывоз мусора',
         ];
         $oldExtras = old('extra_services', []);
+        $waPhone = '77021105742';
+        $waHref = function (string $text) use ($waPhone) {
+            return 'https://wa.me/'.$waPhone.'?text='.rawurlencode($text);
+        };
+        $waApt1 = $waHref('Здравствуйте, AsphaltX! Хочу заказать тариф: 1-комнатная квартира (40 000 ₸). Дата переезда: ___, адрес откуда/куда: ___');
+        $waApt2 = $waHref('Здравствуйте, AsphaltX! Хочу заказать тариф: 2-комнатная квартира (75 000 ₸). Дата переезда: ___, адрес откуда/куда: ___');
+        $waApt3 = $waHref('Здравствуйте, AsphaltX! Хочу заказать тариф: 3-комнатная квартира (110 000 ₸). Дата переезда: ___, адрес откуда/куда: ___');
+        $waHouse = $waHref('Здравствуйте, AsphaltX! Хочу заказать тариф: частный дом / коттедж (от 180 000 ₸). Дата переезда: ___, адрес откуда/куда: ___');
+        $waOffice = $waHref('Здравствуйте! Интересует офисный переезд (от 150 000 ₸) с договором и документами. Количество рабочих мест: ___');
+        $waIntercity = $waHref('Здравствуйте! Нужен расчёт междугороднего переезда. Маршрут: Актау — ___, примерный объём вещей: ___');
     @endphp
     <title>{{ $seoTitle }}</title>
     <meta name="description" content="{{ $seoDescription }}">
@@ -375,7 +385,7 @@
                             <div class="tariff-name">1-комнатная квартира</div>
                             <div class="tariff-price">40 000 ₸</div>
                             <div class="tariff-meta">Фургон 3м · 2 грузчика · до 3 ч</div>
-                            <button type="button" class="btn btn-orange btn-sm mt-auto pick-tariff" data-type="Квартирный переезд" data-size="1-комнатная квартира">Выбрать тариф</button>
+                            <a href="{{ $waApt1 }}" class="btn btn-orange btn-sm mt-auto" target="_blank" rel="noopener">Выбрать тариф</a>
                         </div>
                     </div>
                 </div>
@@ -386,7 +396,7 @@
                             <div class="tariff-name">2-комнатная квартира</div>
                             <div class="tariff-price">75 000 ₸</div>
                             <div class="tariff-meta">Фургон 4м · 3 грузчика · до 5 ч</div>
-                            <button type="button" class="btn btn-orange btn-sm mt-auto pick-tariff" data-type="Квартирный переезд" data-size="2-комнатная квартира">Выбрать тариф</button>
+                            <a href="{{ $waApt2 }}" class="btn btn-orange btn-sm mt-auto" target="_blank" rel="noopener">Выбрать тариф</a>
                         </div>
                     </div>
                 </div>
@@ -397,7 +407,7 @@
                             <div class="tariff-name">3-комнатная квартира</div>
                             <div class="tariff-price">110 000 ₸</div>
                             <div class="tariff-meta">Фургон 4.5м · 4 грузчика</div>
-                            <button type="button" class="btn btn-orange btn-sm mt-auto pick-tariff" data-type="Квартирный переезд" data-size="3-комнатная квартира">Выбрать тариф</button>
+                            <a href="{{ $waApt3 }}" class="btn btn-orange btn-sm mt-auto" target="_blank" rel="noopener">Выбрать тариф</a>
                         </div>
                     </div>
                 </div>
@@ -417,7 +427,7 @@
                             <div class="tariff-name">Частный дом / коттедж</div>
                             <div class="tariff-price">от 180 000 ₸</div>
                             <div class="tariff-meta">Выезд технолога бесплатно</div>
-                            <button type="button" class="btn btn-blue btn-sm mt-auto pick-tariff" data-type="Квартирный переезд" data-size="Частный дом">Рассчитать</button>
+                            <a href="{{ $waHouse }}" class="btn btn-blue btn-sm mt-auto" target="_blank" rel="noopener">Рассчитать</a>
                         </div>
                     </div>
                 </div>
@@ -428,7 +438,7 @@
                             <div class="tariff-name">Офисный переезд (B2B)</div>
                             <div class="tariff-price">от 150 000 ₸</div>
                             <div class="tariff-meta">С НДС и без НДС, по договору</div>
-                            <button type="button" class="btn btn-blue btn-sm mt-auto pick-tariff" data-type="Офисный переезд" data-size="Офис">Заказать переезд</button>
+                            <a href="{{ $waOffice }}" class="btn btn-blue btn-sm mt-auto" target="_blank" rel="noopener">Заказать переезд</a>
                         </div>
                     </div>
                 </div>
@@ -439,7 +449,7 @@
                             <div class="tariff-name">Междугородние перевозки</div>
                             <div class="tariff-price" style="font-size:1.15rem;">по расчёту</div>
                             <div class="tariff-meta">Любые города Казахстана</div>
-                            <button type="button" class="btn btn-blue btn-sm mt-auto pick-tariff" data-type="Межгород" data-size="Отдельный груз">Рассчитать стоимость</button>
+                            <a href="{{ $waIntercity }}" class="btn btn-blue btn-sm mt-auto" target="_blank" rel="noopener">Рассчитать стоимость</a>
                         </div>
                     </div>
                 </div>
@@ -459,7 +469,7 @@
                     </div>
                 </div>
                 <div class="taxi-art d-none d-md-block"><img src="{{ asset('images/taxi-truck.jpg') }}?v=5" alt="Грузовое такси"></div>
-                <a href="#calc" class="btn btn-orange pick-tariff" data-type="Грузоперевозки" data-size="Отдельный груз">Открыть калькулятор</a>
+                <a href="#calc" class="btn btn-orange">Открыть калькулятор</a>
             </div>
         </div>
     </div>
@@ -833,16 +843,6 @@
             phoneInput.addEventListener('input', function(){ phoneInput.value = maskPhone(phoneInput.value); });
             if (phoneInput.value) phoneInput.value = maskPhone(phoneInput.value);
         }
-
-        document.querySelectorAll('.pick-tariff').forEach(function(btn){
-            btn.addEventListener('click', function(e){
-                if (btn.tagName === 'A') e.preventDefault();
-                if (typeSelect && btn.dataset.type) typeSelect.value = btn.dataset.type;
-                if (sizeSelect && btn.dataset.size) sizeSelect.value = btn.dataset.size;
-                var calc = document.getElementById('calc');
-                if (calc) calc.scrollIntoView({behavior:'smooth', block:'start'});
-            });
-        });
 
         var navLinks = document.querySelectorAll('.navbar-ax .nav-link');
         var spySections = [
