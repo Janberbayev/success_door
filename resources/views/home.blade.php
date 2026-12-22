@@ -635,7 +635,7 @@
                         </div>
                         <div class="col-md-4 order-step" id="orderPhoneWrap">
                             <label class="form-label">Номер телефона</label>
-                            <input type="tel" class="form-control" name="client_phone" placeholder="+7 702 110 57 42" id="clientPhone" value="{{ old('client_phone') }}" pattern="^\+7\s?\(?\d{3}\)?[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}$" inputmode="tel" autocomplete="tel">
+                            <input type="tel" class="form-control" name="client_phone" placeholder="+7 700 123 45 67" id="clientPhone" value="{{ old('client_phone') }}" pattern="^\+7\s?\(?\d{3}\)?[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}$" inputmode="tel" autocomplete="tel">
                         </div>
                         <div class="col-md-3 order-step d-flex align-items-end" id="orderSubmitWrap">
                             <button type="submit" class="btn btn-blue px-4 w-100" id="btnOrder">Отправить заявку</button>
