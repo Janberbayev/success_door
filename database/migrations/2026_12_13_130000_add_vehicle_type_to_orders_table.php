@@ -8,16 +8,29 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('orders', function (Blueprint $table) {
-            $table->string('vehicle_type')->nullable()->after('move_size');
-            $table->unsignedTinyInteger('movers_count')->default(0)->after('vehicle_type');
-        });
+        if (! Schema::hasColumn('orders', 'vehicle_type')) {
+            Schema::table('orders', function (Blueprint $table) {
+                $table->string('vehicle_type')->nullable();
+            });
+        }
+
+        if (! Schema::hasColumn('orders', 'movers_count')) {
+            Schema::table('orders', function (Blueprint $table) {
+                $table->unsignedTinyInteger('movers_count')->default(0);
+            });
+        }
     }
 
     public function down(): void
     {
         Schema::table('orders', function (Blueprint $table) {
-            $table->dropColumn(['vehicle_type', 'movers_count']);
+            $cols = array_values(array_filter([
+                Schema::hasColumn('orders', 'vehicle_type') ? 'vehicle_type' : null,
+                Schema::hasColumn('orders', 'movers_count') ? 'movers_count' : null,
+            ]));
+            if ($cols) {
+                $table->dropColumn($cols);
+            }
         });
     }
 };

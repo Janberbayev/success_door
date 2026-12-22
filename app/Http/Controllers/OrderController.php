@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use App\Services\OrderPricing;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -77,6 +79,8 @@ class OrderController extends Controller
         $data['estimated_price'] = $pricing->calculate($data);
         $data['status'] = 'new';
 
+        $this->ensureOrderColumns();
+
         $digits = preg_replace('/\D+/', '', $data['client_phone']);
         if (strlen($digits) === 11 && str_starts_with($digits, '7')) {
             $data['client_phone'] = sprintf(
@@ -112,5 +116,20 @@ class OrderController extends Controller
         $order->delete();
 
         return back()->with('success', 'Заявка удалена.');
+    }
+
+    private function ensureOrderColumns(): void
+    {
+        if (! Schema::hasColumn('orders', 'vehicle_type')) {
+            Schema::table('orders', function (Blueprint $table) {
+                $table->string('vehicle_type')->nullable();
+            });
+        }
+
+        if (! Schema::hasColumn('orders', 'movers_count')) {
+            Schema::table('orders', function (Blueprint $table) {
+                $table->unsignedTinyInteger('movers_count')->default(0);
+            });
+        }
     }
 }
